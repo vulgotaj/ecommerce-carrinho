@@ -1,5 +1,5 @@
-import { useEffect, useState, useContext } from 'react'
-import { useParams } from 'react-router'
+import { useEffect, useState, useContext, use } from 'react'
+import { useParams, useNavigate } from 'react-router'
 import { type ProductProps } from "../home"
 import { BsCartPlus } from 'react-icons/bs'
 
@@ -8,9 +8,10 @@ import { CartContext } from '../../contexts/CartContext'
 import toast from 'react-hot-toast';
 
 export function Detail() {
-    const [product, setProduct] = useState<ProductProps | null>(null)
-    const { addItemCart } = useContext(CartContext)
     const { id } = useParams()
+    const [product, setProduct] = useState<ProductProps>()
+    const { addItemCart } = useContext(CartContext)
+    const navigate = useNavigate()
 
     useEffect(() => {
         async function getProduct() {
@@ -19,11 +20,13 @@ export function Detail() {
         }
 
         getProduct()
-    }, [])
+    }, [id])
 
     function handleAddCartItem(product: ProductProps) {
         toast.success('Produto adicionado ao carrinho!')
         addItemCart(product)
+
+        navigate('/cart')
     }
 
     return (
@@ -32,14 +35,14 @@ export function Detail() {
                 <div className="w-full max-w-7xl mx-auto mt-50 flex items-center justify-center gap-10">
                 <img
                 className="rounded-lg max-h-70 mb-2"
-                src= {product.cover}
-                alt= {product.title}
+                src= {product?.cover}
+                alt= {product?.title}
                 />
-                <p className="font-medium mt-1 mb-2 text-xl">{product.title}</p>
+                <p className="font-medium mt-1 mb-2 text-xl">{product?.title}</p>
 
                 <div className="flex gap-3 items-center">
                     <strong className="text-zinc-700/90 text-xl">
-                        {product.price.toLocaleString('pt-BR', {
+                        {product?.price.toLocaleString('pt-BR', {
                             style: 'currency',
                             currency: 'BRL',
                         })}
