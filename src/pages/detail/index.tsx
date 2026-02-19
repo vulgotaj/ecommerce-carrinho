@@ -1,4 +1,4 @@
-import { useEffect, useState, useContext, use } from 'react'
+import { useEffect, useState, useContext } from 'react'
 import { useParams, useNavigate } from 'react-router'
 import { type ProductProps } from "../home"
 import { BsCartPlus } from 'react-icons/bs'
